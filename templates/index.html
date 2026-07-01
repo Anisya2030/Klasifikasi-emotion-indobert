@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analisis Emosi Teks dengan IndoBERT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>😊 Analisis Emosi Teks</h1>
+    <h3>Menggunakan IndoBERT</h3>
+
+    <form method="POST">
+
+        <textarea name="text"
+                  placeholder="Masukkan teks di sini..."
+                  required>{{ text }}</textarea>
+
+        <button type="submit">
+            Analisis Emosi
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+        <h2>Hasil Prediksi</h2>
+
+        <p>{{ prediction.upper() }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
